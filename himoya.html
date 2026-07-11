@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himoya vositalari — RizeSport.uz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0E2A4A', 800: '#123457', 700: '#173F68', 600: '#1C4A79' },
+                        sky: { DEFAULT: '#1E88E5', 400: '#43A0F0', 500: '#1E88E5', 600: '#166FC1' },
+                        flame: { DEFAULT: '#FF6A2B', 600: '#E85A1D' },
+                        ash: { DEFAULT: '#F3F6FA', 100: '#EAF1F8', 200: '#DCE7F2' },
+                        slate: { DEFAULT: '#5B6B7C' },
+                    },
+                    fontFamily: {
+                        display: ['Rubik', 'sans-serif'],
+                        body: ['Manrope', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #fff;
+        }
+
+        .font-display {
+            font-family: 'Rubik', sans-serif;
+        }
+
+        ::selection {
+            background: #1E88E5;
+            color: #fff;
+        }
+
+        :focus-visible {
+            outline: 3px solid #FF6A2B;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* CSS-ONLY BURGER MENU */
+        #menuToggle {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mobileDrawer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+        }
+
+        #menuToggle:checked~#mobileDrawer {
+            max-height: 2400px;
+        }
+
+        .burger-open {
+            display: block;
+        }
+
+        .burger-close {
+            display: none;
+        }
+
+        #menuToggle:checked~.menu-label .burger-open {
+            display: none;
+        }
+
+        #menuToggle:checked~.menu-label .burger-close {
+            display: block;
+        }
+
+        #menuToggle:checked~#menuBackdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* CSS-ONLY HERO SLIDER */
+        .slide-radio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hero-slide {
+            display: none;
+        }
+
+        #s1:checked~.hero-track .hero-slide-1,
+        #s2:checked~.hero-track .hero-slide-2,
+        #s3:checked~.hero-track .hero-slide-3 {
+            display: block;
+        }
+
+        .hero-dot {
+            transition: background-color .2s ease, transform .2s ease;
+        }
+
+        #s1:checked~.hero-dots label[for="s1"],
+        #s2:checked~.hero-dots label[for="s2"],
+        #s3:checked~.hero-dots label[for="s3"] {
+            background-color: #FF6A2B;
+            transform: scale(1.25);
+        }
+
+        .card-hover {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px -14px rgba(14, 42, 74, .28);
+        }
+    </style>
+</head>
+
+<body class="text-navy antialiased" id="top">
+
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-white border-b border-ash-200 shadow-sm relative">
+        <input type="checkbox" id="menuToggle" class="peer">
+
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center gap-4 h-16 sm:h-20">
+                <label for="menuToggle" aria-label="Menyu"
+                    class="menu-label lg:hidden grid place-items-center w-10 h-10 rounded-lg hover:bg-ash transition cursor-pointer shrink-0">
+                    <svg class="burger-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E2A4A"
+                        stroke-width="2.2">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                    <svg class="burger-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E2A4A"
+                        stroke-width="2.2">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </label>
+
+                <a href="index.html#top" class="flex items-center gap-2 shrink-0">
+                    <svg width="34" height="34" viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="22" fill="#0E2A4A" />
+                        <path d="M14 30l6-13 4 8 4-8 6 13" stroke="#FF6A2B" stroke-width="3" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="font-display font-extrabold text-xl sm:text-2xl text-navy">Rize<span
+                            class="text-flame">Sport</span></span>
+                </a>
+
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div
+                        class="flex w-full rounded-lg border border-ash-200 overflow-hidden focus-within:ring-2 focus-within:ring-sky">
+                        <input type="search" placeholder="Mahsulot qidirish..."
+                            class="flex-1 px-4 py-2.5 text-sm outline-none">
+                        <button type="button" class="px-4 bg-ash hover:bg-ash-200 transition grid place-items-center"
+                            aria-label="Qidirish">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E2A4A"
+                                stroke-width="2.2">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="M21 21l-4.3-4.3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <nav class="hidden lg:flex items-center gap-6 font-semibold text-sm text-navy/80 ml-auto">
+                    <a href="index.html#top" class="hover:text-flame transition">Asosiy sahifa</a>
+                    <a href="index.html#categories" class="hover:text-flame transition">Katalog</a>
+                    <a href="index.html#about" class="hover:text-flame transition">Kompaniya haqida</a>
+                    <a href="index.html#delivery" class="hover:text-flame transition">Yetkazib berish</a>
+                    <a href="index.html#contact" class="hover:text-flame transition">Aloqa</a>
+                </nav>
+
+                <div class="flex items-center gap-2 ml-auto lg:ml-0 shrink-0">
+                    <a href="./kabinet.html"
+                        class="hidden sm:inline-block text-sm font-semibold px-4 py-2 rounded-lg border border-ash-200 hover:border-sky hover:text-sky transition">Kabinet</a>
+                    <a href="#cart" aria-label="Savatcha"
+                        class="relative grid place-items-center w-10 h-10 rounded-lg hover:bg-ash transition">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E2A4A" stroke-width="2.1">
+                            <path d="M6 6h15l-1.5 9h-12z" />
+                            <path d="M6 6L4.5 3H2" />
+                            <circle cx="9.5" cy="20" r="1.4" fill="#0E2A4A" />
+                            <circle cx="17" cy="20" r="1.4" fill="#0E2A4A" />
+                        </svg>
+                        <span
+                            class="absolute -top-1 -right-1 bg-flame text-white text-[10px] font-bold w-5 h-5 rounded-full grid place-items-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <label for="menuToggle" id="menuBackdrop"
+            class="lg:hidden fixed inset-0 bg-navy/40 opacity-0 pointer-events-none transition-opacity duration-300 z-30"></label>
+
+        <!-- MOBILE DRAWER -->
+        <div id="mobileDrawer" class="lg:hidden border-t border-ash-200 bg-white relative z-30">
+            <div class="px-4 py-4 flex flex-col gap-1 text-sm font-semibold max-h-[80vh] overflow-y-auto">
+                <a href="index.html#top" class="py-2">Asosiy sahifa</a>
+                <a href="index.html#about" class="py-2">Kompaniya haqida</a>
+                <a href="index.html#delivery" class="py-2">Yetkazib berish va to'lov</a>
+                <a href="index.html#contact" class="py-2">Biz bilan aloqa</a>
+                <div class="h-px bg-ash-200 my-2"></div>
+
+                <p class="font-display uppercase text-xs text-slate tracking-wide py-1">Katalog</p>
+                <a href="trenajorlar.html" class="py-2 border-b border-ash-200 last:border-0">Trenajorlar</a>
+                <a href="mashgulot.html" class="py-2 border-b border-ash-200 last:border-0">Mashg'ulot uchun sport
+                    anjomlari</a>
+                <a href="transport.html" class="py-2 border-b border-ash-200 last:border-0">Velosiped, rolik, samokat,
+                    skeytbord</a>
+                <a href="kiyimlar.html" class="py-2 border-b border-ash-200 last:border-0">Kiyimlar</a>
+                <a href="oyoq_kiyimlar.html" class="py-2 border-b border-ash-200 last:border-0">Oyoq kiyimlar</a>
+                <a href="himoya.html" class="py-2 border-b border-ash-200 last:border-0">Himoya vositalari</a>
+            </div>
+        </div>
+    </header>
+
+
+
+    <!-- PAGE HERO / BREADCRUMB -->
+    <section class="bg-navy py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-mono text-xs text-flame font-bold tracking-widest mb-2">YO'NALISH</p>
+            <h1 class="font-display font-extrabold uppercase text-2xl sm:text-4xl text-white mb-3">Himoya vositalari
+            </h1>
+            <p class="text-white/70 text-sm sm:text-base max-w-xl mb-4">Boks qo'lqoplari, darvozabon qo'lqoplari va
+                boshqa himoya vositalari.</p>
+            <nav class="flex items-center gap-2 text-xs text-white/50">
+                <a href="index.html" class="hover:text-white transition">Asosiy sahifa</a>
+                <span>/</span>
+                <span class="text-white/80">Himoya vositalari</span>
+            </nav>
+        </div>
+    </section>
+
+    <section id="himoya" class="bg-ash py-14 sm:py-20 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <p class="font-mono text-xs text-flame font-bold tracking-widest mb-2">YO'NALISH</p>
+                    <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl text-navy">Himoya vositalari
+                    </h2>
+                    <p class="text-slate text-sm mt-2 max-w-xl">Mashg'ulot va musobaqalarda shikastlanishlardan himoya
+                        vositalari.</p>
+                </div>
+                <a href="himoya.html" class="hidden sm:inline-block text-sm font-semibold text-sky shrink-0">Barchasini
+                    ko'rish →</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://uz.rizesport.uz/thumb/2/3RGKUVLqFQqPRjKoFxX6Kw/400r400/d/photo_2024-08-13_12-59-00.jpg"
+                            alt="Boks qo'lqoplari Buka" loading="lazy" class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Boks qo'lqoplari Buka</h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">390 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/4sKatMwI3ZPjuujbuQ0zYQ/400r400/d/photo_2024-05-14_16-01-11_kopiya.jpg"
+                            alt="Decathlon Outshock 100 bolalar boks qo'lqoplari" loading="lazy"
+                            class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Everlast brendidan MMA
+                            kikboksing qo'lqoplari uchun qo'lqoplar</h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">320 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/EdBXNMByMvKnFJxTFe32KA/400r400/d/photo_2024-06-11_18-45-11.jpg"
+                            alt="Darvozabon qo'lqoplari Adidas Predator URG20" loading="lazy"
+                            class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Bint</h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">40 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/CBsS2x-iRerlaV978rEzKA/400r400/d/photo_2024-06-14_15-52-38.jpg"
+                            alt="Boks qo'lqoplari Buka" loading="lazy" class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Aravaza karate dubulg'asi
+                        </h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">255 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/sEddFywvt2_leAOp6aW_jQ/400r400/d/photo_2024-07-18_15-42-48.jpg"
+                            alt="Decathlon Outshock 100 bolalar boks qo'lqoplari" loading="lazy"
+                            class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Velo shin va oyoq himoyasi
+                        </h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">185 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/3eu-nRRTfLwJD890_hXocA/400r400/d/photo_2024-07-18_15-32-06.jpg"
+                            alt="Darvozabon qo'lqoplari Adidas Predator URG20" loading="lazy"
+                            class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Velo Crystal Boxing
+                            qo'lqoplari</h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">195 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/ildafaikWJ5havth3AEjiA/400r400/d/photo_2024-07-18_14-28-45.jpg"
+                            alt="Boks qo'lqoplari Buka" loading="lazy" class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Boks dubulg'asi Rinkage
+                        </h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">360 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover rounded-2xl border border-ash-200 overflow-hidden flex flex-col bg-white">
+                    <div class="relative aspect-square bg-ash">
+                        <img src="https://rizesport.uz/thumb/2/g002uFxg9TVDVIJ1kOTX-g/400r400/d/photo_2024-02-20_19-40-52_3.jpg"
+                            alt="Decathlon Outshock 100 bolalar boks qo'lqoplari" loading="lazy"
+                            class="w-full h-full object-cover">
+
+                    </div>
+                    <div class="p-3 sm:p-4 flex flex-col gap-2 flex-1">
+                        <h3 class="text-sm font-semibold leading-snug text-navy line-clamp-2">Velo mashg'ulot panjasi
+                        </h3>
+                        <div class="mt-auto pt-2 flex items-center justify-between gap-2">
+                            <p class="font-display font-bold text-sky text-sm sm:text-base">540 000 <span
+                                    class="text-xs text-slate font-normal">so'm</span></p>
+                            <button type="button"
+                                class="bg-flame hover:bg-flame-600 transition text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Savatga</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-navy text-white/80 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <svg width="30" height="30" viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="22" fill="#fff" />
+                        <path d="M14 30l6-13 4 8 4-8 6 13" stroke="#0E2A4A" stroke-width="3" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="font-display font-extrabold text-xl text-white">Rize<span
+                            class="text-flame">Sport</span></span>
+                </div>
+                <p class="text-sm text-white/60 max-w-xs mb-5">Toshkent shahridagi sport anjomlari, jihozlar va
+                    fitness-uskunalarining internet-do'koni.</p>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.youtube.com/rizesport_uz" target="_blank" rel="noopener" aria-label="Youtube"
+                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-flame transition grid place-items-center">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path
+                                d="M23 12s0-3.6-.5-5.3c-.3-1-1-1.8-2-2C18.6 4 12 4 12 4s-6.6 0-8.5.7c-1 .2-1.8 1-2 2C1 8.4 1 12 1 12s0 3.6.5 5.3c.2 1 1 1.8 2 2C5.4 20 12 20 12 20s6.6 0 8.5-.7c1-.2 1.8-1 2-2 .5-1.7.5-5.3.5-5.3zM9.8 15.5v-7l6 3.5-6 3.5z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/rizesport_uz" target="_blank" rel="noopener"
+                        aria-label="Instagram"
+                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-flame transition grid place-items-center">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" />
+                        </svg>
+                    </a>
+                    <a href="https://t.me/rizesport" target="_blank" rel="noopener" aria-label="Telegram"
+                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-flame transition grid place-items-center">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path
+                                d="M21.9 4.6L2.7 12c-.9.3-.9 1.5.1 1.8l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.9 3.6c.7.5 1.7.1 1.9-.7l3.1-15.4c.2-.9-.7-1.6-1.4-1.3z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/rizesport_uz-103885547918923" target="_blank" rel="noopener"
+                        aria-label="Facebook"
+                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-flame transition grid place-items-center">
+                        <svg width="9" height="16" viewBox="0 0 24 24" fill="#fff">
+                            <path d="M17 2h-3a5 5 0 00-5 5v3H6v4h3v10h4V14h3.3l.7-4H13V7a1 1 0 011-1h3z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <p class="font-display uppercase text-sm text-white mb-4 tracking-wide">Sahifalar</p>
+                <ul class="space-y-2 text-sm text-white/60">
+                    <li><a href="index.html#top" class="hover:text-white transition">Asosiy sahifa</a></li>
+                    <li><a href="index.html#about" class="hover:text-white transition">Kompaniya haqida</a></li>
+                    <li><a href="index.html#delivery" class="hover:text-white transition">Yetkazib berish va to'lov</a>
+                    </li>
+                    <li><a href="index.html#contact" class="hover:text-white transition">Biz bilan aloqa</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-display uppercase text-sm text-white mb-4 tracking-wide">Yo'nalishlar</p>
+                <ul class="space-y-2 text-sm text-white/60">
+                    <li><a href="trenajorlar.html" class="hover:text-white transition">Trenajorlar</a></li>
+                    <li><a href="mashgulot.html" class="hover:text-white transition">Mashg'ulot anjomlari</a></li>
+                    <li><a href="transport.html" class="hover:text-white transition">Velo, rolik, samokat</a></li>
+                    <li><a href="kiyimlar.html" class="hover:text-white transition">Kiyimlar</a></li>
+                    <li><a href="oyoq_kiyimlar.html" class="hover:text-white transition">Oyoq kiyimlar</a></li>
+                    <li><a href="himoya.html" class="hover:text-white transition">Himoya vositalari</a></li>
+
+                    <li><a href="index.html#bestsellers" class="hover:text-white transition">Eng ko'p sotilganlar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/50">
+            <p>© 2020–2026 RizeSport.uz. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
